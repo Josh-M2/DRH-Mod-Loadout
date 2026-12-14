@@ -3,11 +3,13 @@
 A [Dungeon Rampage Haxe](https://github.com/Tutez64/Dungeon-Rampage-Haxe) mod built from the [official DRH mod template](https://github.com/Tutez64/DRH-Mods-Template).
 
 <!-- drh:show -->
-Loadout is a work-in-progress mod for three weapon presets per hero in the town inventory. The current build has temporary controls for testing weapon moves.
+Loadout saves three weapon presets per hero in the town inventory. Select a hero in **Town → Inventory → Weapons** and open **Loadout** to preview or manage their sets.
 <!-- /drh:show -->
 
 ## Development
 
 See the [development phases](docs/development-phases.md) for the current status and in-game checks. From the project folder, run the launcher with `--check-mod .` to check the mod and `--run-mod .` to start DRH with it. The launcher prints the game log and the mod outcome.
 
-For the Phase 2 live check, start the mod with Steam signed in and open **Town → Inventory → Weapons**. Choose an owned hero and select an eligible weapon in the storage grid. In **Loadout test**, click the test button for the slot you want to fill. With weapons in slots 1 and 2, click **Swap 1 and 2**. Check the panel's result against the equipped slots after each action.
+In **Loadout**, **Save** copies the selected hero's current three weapon slots into a set. **Overwrite** updates the slots and keeps the set's name. **Rename** changes the title shown on the set. Presets are saved in `loadouts.json` in the mod's data folder.
+
+Click **Equip** on a saved set to apply it to the hero shown in the Weapons tab. Loadout checks the preset first, applies each move through the native inventory, and verifies the result before continuing. **Equipped** means all three slots match, including empty slots. If an apply stops, the panel reports the slots that changed. Clicking **Equip** again starts from the gear currently equipped.

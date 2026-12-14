@@ -1,6 +1,6 @@
 # Loadout development phases
 
-Loadout v0.1 adds three weapon presets per hero in **Town → Inventory → Weapons**. The player can save, rename, preview, overwrite, and equip **Set A**, **Set B**, and **Set C**. Each preset remembers exact weapon copies and slot positions, including empty slots, and persists across restarts. **Equip** uses the game's normal inventory operations. Compatibility with Full Inventory is a release requirement.
+Loadout v0.1 targets DRH V20 and adds three weapon presets per hero in **Town → Inventory → Weapons**. The player can save, rename, preview, overwrite, and equip **Set A**, **Set B**, and **Set C**. Each preset remembers exact weapon copies and slot positions, including empty slots, and persists across restarts. **Equip** uses the game's normal inventory operations.
 
 The display name is **Loadout**, the mod ID is `loadout`, and the package is `mods.loadout`. The local project folder is `DRH-Loadout`. Use `DRH-Mod-Loadout` as the GitHub repository name when preparing a release with the launcher's packaging workflow.
 
@@ -35,22 +35,28 @@ The display name is **Loadout**, the mod ID is `loadout`, and the package is `mo
 
 - DRH Launcher 0.5.0 accepted the manifest. On DRH V20 with Mod API 1.7.0, the development build loaded in `compiled` mode with status `ok`.
 - The signed-in town session verified seven equips from storage across slots 1–3 and six swaps between occupied slots 1 and 2. In each swap, the first move sent the displaced weapon to storage and the second move equipped it in slot 2. The mod verified both final slots.
-- Full storage, rejected or interrupted moves, and coexistence with Full Inventory remain for the later test phases.
+- Storage limits, rejected moves, and interrupted moves are covered by the Phase 4 fixtures.
 
 ## Phase 3 · Build and persist A, B, and C
 
-**Status** Pending
+**Status** Complete. Two-hero behavior passed in offline fixtures, and the user verified weapon previews and names after a DRH V20 restart.
 
-- Add a Loadout control to the existing town Weapons tab. Show the three presets with weapon previews and their slot positions. Give **Save current weapons** and **Equip** distinct controls.
+- Add a Loadout control to the existing town Weapons tab. Show the three presets with weapon previews and their slot positions. Provide **Save**, **Overwrite**, and **Rename** in this phase. The **Equip** control belongs to Phase 4.
 - Allow a player to save, rename, and overwrite a preset for the hero currently shown in inventory. Show **Equipped** when every saved slot matches the current equipment.
 - Store presets by account and owned hero ID in a versioned `loadouts.json` under the mod's data directory. Save individual weapon instance IDs by slot, with empty slots represented explicitly.
 - Attach and remove Loadout's own UI with the inventory screen. When the viewed hero changes, load that hero's three presets.
 
 **Done when** two heroes can keep different sets, a rename or overwrite affects only the chosen preset, and the data reloads after restarting DRH.
 
+### Offline verification on 2026-12-14
+
+- A fixture with sample inventory verified per-hero and per-account isolation, the A/B/C controls, rename, overwrite, and empty slots. Identically named weapon copies compare by their individual inventory ID.
+- A fresh Haxe process restored both heroes' preset data. Separate checks verified recovery from the previous save and preserved an unreadable primary file.
+- The DRH V20 hxScript parser accepted all three mod source files. The launcher accepted the manifest. The fixtures and parser ran in standalone Haxe processes.
+
 ## Phase 4 · Implement one-click Equip
 
-**Status** Pending
+**Status** A complete preset applied in a signed-in DRH V20 session. No-op, interruption, and retry checks passed in offline fixtures.
 
 - Read the current inventory and check the target hero, exact item ownership, equip eligibility, and slot or storage constraints before starting. If a weapon was sold or is equipped on another hero, identify the affected slot in the preset.
 - Skip matching slots. Use the proven native operations for the remaining moves, with one move in flight at a time. Wait for the game's result and verify the refreshed equipment before starting the next move.
@@ -59,15 +65,41 @@ The display name is **Loadout**, the mod ID is `loadout`, and the package is `mo
 
 **Done when** a single click applies a saved set, a repeated click on the same equipped set submits no moves, and an interrupted apply can be safely retried from the actual gear state.
 
-## Phase 5 · Test with Full Inventory and package
+### Offline verification on 2026-12-14
 
-**Status** Pending
+- A fixture verified Equip on a renamed set, exact weapon copies, an occupied-slot swap, unequipping a weapon from a slot saved as empty, and zero moves for a matching preset.
+- Fixtures covered missing weapons, weapons on another hero, eligibility, full storage, and an equip that makes room before a swap. Each impossible preset stopped before sending a move.
+- Simulated native callbacks verified one move in flight, stopping on hero or tab changes, reporting a partial result on a rejected or unverified move, and retrying from the refreshed slots. The DRH V20 hxScript parser and launcher manifest check passed.
 
-- Run the mod on its own and with Full Inventory enabled on a shared DRH version. Verify that the inventory grid, paging, and normal equip controls work alongside Loadout. Full Inventory 0.2.0 declares support for DRH V16–V17, so V17 is a candidate for the coexistence test. Use only versions confirmed to run in the test environment.
+## Phase 5 · Verify and package for V20
+
+**Status** Complete for Loadout 0.1.1 on DRH V20. The package passed validation, Equip worked in-game, and saved presets survived a restart.
+
 - Test switching heroes, duplicate copies of one weapon, a sold weapon, a weapon equipped by another hero, empty slots, occupied-slot swaps, full storage, an interrupted or rejected apply, and persistence after restarting.
-- Remove any temporary test controls, run `--check-mod`, and package the release ZIP. Import the ZIP in DRH Launcher's **Mods** page, confirm Loadout is listed, then launch and repeat a save and equip with the packaged copy. Record the exact DRH, Mod API, and Full Inventory versions that passed.
+- Remove any temporary test controls, run `--check-mod`, and validate the release ZIP. Launch the packaged build on DRH V20 and record the game and Mod API versions used for the save, equip, and restart checks.
 
-**Done when** the installed ZIP passes the smoke test and the named Full Inventory combination passes in-game. Public catalog submission is optional.
+**Done when** the package passes validation and the installed build can save and equip a set on V20 and reload it after restarting.
+
+### Verification on 2026-12-14
+
+- Built the `dist/loadout-0.1.1-v20-test.zip` hotfix. Its eleven files match the source bytes, the archive CRC check passed, and DRH Launcher 0.6.0 returned `loadout 0.1.1: ok`. SHA-256 is `7d223d991692787afbd593fd4e21dc64546e78d9067b8839c359af41d7ebc837`.
+- The 0.1.0 ZIP passed the parser check but used anonymous typedefs that failed DRH V20's native compilation pass. That forced the mod set into interpreted mode and produced `Unknown identifier: Hub` through the shared API. Version 0.1.1 uses named classes and keeps the same preset JSON format.
+- A real V20 startup with isolated copies of the installed files reported all 25 enabled mods as `compiled` and `ok`, including Loadout 0.1.1 and Mod API 1.7.0. A separate fixture in V20 verified reading the old preset format, renaming and saving, and planning a swap.
+- The signed-in V20 session with Loadout 0.1.1 reached ready state with all 25 enabled mods compiled. Its log records one successful preset equip, and the installed mod's data contains three saved sets for one hero.
+- After a later DRH restart, Loadout 0.1.1 again reached ready state. The user confirmed that the saved weapons and preset names reappeared, and the data file still contained three named sets with all slot positions present.
+
+### Manual V20 smoke test
+
+1. In DRH Launcher, verify **Loadout 0.1.1** is listed under **Installed**. For a fresh installation, open **Mods → More mods → Install from a zip or a GitHub link… → Choose a zip…** and select the 0.1.1 test ZIP.
+2. In an approved signed-in test session on V20, open **Town → Inventory → Weapons → Loadout**. Save two distinct sets, rename them, and equip each. Confirm that the correct weapon copies appear in the saved slot order and the matching set shows **Equipped**.
+3. Close and relaunch DRH through the launcher. Confirm that the names and slot previews reload. Record the outcome under Phase 5.
+
+## Publish to the launcher catalog
+
+1. Push the source to a public GitHub repository named `DRH-Mod-Loadout`. Keep `mod.json`, `src/`, `README.md`, `LICENSE`, and `.github/workflows/release.yml` in the release commit.
+2. Push the tag `v0.1.1` for the tested commit. The release workflow drafts a GitHub Release with `loadout-0.1.1.zip` and its index entry. Test the workflow-built ZIP, then publish the draft release.
+3. Run `DRH-Launcher --submit-mod .` from the project folder. Fork the DRH Mods Index if the launcher prompts you, then run the command again and open the proposed pull request.
+4. After the reviewers merge the entry and the catalog refreshes, players can install Loadout from **DRH Launcher → Mods → Catalog**. [Publishing guide](https://github.com/Tutez64/Dungeon-Rampage-Haxe/blob/master/docs/making-a-mod.md#publish) · [DRH Mods Index](https://github.com/Tutez64/DRH-Mods-Index)
 
 ## Source references
 

@@ -2,7 +2,7 @@
 
 ## Project scope
 
-Loadout is a Haxe mod for Dungeon Rampage Haxe. Its v0.1 feature is **Set A**, **Set B**, and **Set C** for the hero shown in **Town → Inventory → Weapons**. Players can save, rename, preview, overwrite, and apply presets. Keep Full Inventory compatibility in view when changing the UI or gear flow.
+Loadout is a Haxe mod for Dungeon Rampage Haxe V20. Its v0.1 feature is **Set A**, **Set B**, and **Set C** for the hero shown in **Town → Inventory → Weapons**. Players can save, rename, preview, overwrite, and apply presets.
 
 Read [the development phases](docs/development-phases.md) before changing the project. Use each phase's exit criteria to report progress. Record source verification and in-game results explicitly, with the tested versions.
 
@@ -22,5 +22,5 @@ Use a versioned file named `loadouts.json` under `context.data`. Keep `settings.
 ## Verification and release
 
 - Run `--check-mod` and `--run-mod` through DRH Launcher as appropriate. Use a real game session for claims about equipment changes.
-- For equip changes, verify one move from storage and one occupied-slot swap, then check a missing weapon and an interrupted apply. For UI or release changes, launch with Full Inventory enabled on a mutually supported DRH version and verify both mods.
-- Record compatibility only for combinations tested together. The phase plan has the source references and release checks. Public publishing is optional.
+- For equip changes, verify one move from storage and one occupied-slot swap, then check a missing weapon and an interrupted apply. Verify UI and release ZIP changes on DRH V20.
+- Record tested DRH and Mod API versions. The phase plan has the source references, release checks, and catalog submission steps.
