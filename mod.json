@@ -2,7 +2,7 @@
   "id": "loadout",
   "name": "Loadout",
   "description": "Weapon loadouts for each hero in town.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "Josh-M2",
   "api": "1.6",
   "entry": "Main",

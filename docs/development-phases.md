@@ -88,16 +88,24 @@ The display name is **Loadout**, the mod ID is `loadout`, and the package is `mo
 - The signed-in V20 session with Loadout 0.1.1 reached ready state with all 25 enabled mods compiled. Its log records one successful preset equip, and the installed mod's data contains three saved sets for one hero.
 - After a later DRH restart, Loadout 0.1.1 again reached ready state. The user confirmed that the saved weapons and preset names reappeared, and the data file still contained three named sets with all slot positions present.
 
+### Loadout 0.1.2 UI verification on 2026-12-14
+
+- On DRH V20 with Mod API 1.7.0, Loadout 0.1.2 and all other enabled mods in the isolated startup reported `compiled` and `ok`.
+- An isolated UI fixture in the V20 client verified the preset cards and replacement preview. It covered canceling, dismissing stale controls, confirming after a gear change, switching heroes, renaming with Enter, reopening the panel, and rejecting a save after a newer file update.
+- DRH Launcher 0.6.0 passed `--check-mod` on the extracted `dist/loadout-0.1.2-v20-test.zip`. All eleven files match the source bytes and passed the archive CRC check. SHA-256 is `0436a1752212d2d2632668dca6d147ec8130ca8dd5128d547167eb222665b109`.
+- The signed-in town smoke test below is pending for 0.1.2.
+
 ### Manual V20 smoke test
 
-1. In DRH Launcher, verify **Loadout 0.1.1** is listed under **Installed**. For a fresh installation, open **Mods → More mods → Install from a zip or a GitHub link… → Choose a zip…** and select the 0.1.1 test ZIP.
-2. In an approved signed-in test session on V20, open **Town → Inventory → Weapons → Loadout**. Save two distinct sets, rename them, and equip each. Confirm that the correct weapon copies appear in the saved slot order and the matching set shows **Equipped**.
-3. Close and relaunch DRH through the launcher. Confirm that the names and slot previews reload. Record the outcome under Phase 5.
+1. In DRH Launcher, open **Mods → More mods → Install from a zip or a GitHub link… → Choose a zip…** and select the 0.1.2 test ZIP.
+2. In V20, open **Town → Inventory → Weapons → Loadout**. Use **Equip** on a saved preset and confirm the weapon copies appear in the saved slots.
+3. Open **Edit preset → Replace saved weapons…**. Check the three previewed slots, click **Cancel**, and confirm the saved preview is intact. Try the replacement on a spare set and confirm its saved slots update.
+4. Close and relaunch DRH through the launcher. Confirm that the names and slot previews reload. Record the outcome under Phase 5.
 
 ## Publish to the launcher catalog
 
 1. Push the source to a public GitHub repository named `DRH-Mod-Loadout`. Keep `mod.json`, `src/`, `README.md`, `LICENSE`, and `.github/workflows/release.yml` in the release commit.
-2. Push the tag `v0.1.1` for the tested commit. The release workflow drafts a GitHub Release with `loadout-0.1.1.zip` and its index entry. Test the workflow-built ZIP, then publish the draft release.
+2. Push the tag that matches the tested manifest version, such as `v0.1.2`. The release workflow drafts a GitHub Release with the mod ZIP and its index entry. Test the workflow-built ZIP, then publish the draft release.
 3. Run `DRH-Launcher --submit-mod .` from the project folder. Fork the DRH Mods Index if the launcher prompts you, then run the command again and open the proposed pull request.
 4. After the reviewers merge the entry and the catalog refreshes, players can install Loadout from **DRH Launcher → Mods → Catalog**. [Publishing guide](https://github.com/Tutez64/Dungeon-Rampage-Haxe/blob/master/docs/making-a-mod.md#publish) · [DRH Mods Index](https://github.com/Tutez64/DRH-Mods-Index)
 
