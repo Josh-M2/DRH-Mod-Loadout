@@ -5,6 +5,6 @@ import mods.api.Mod;
 
 class Main extends Mod {
 	override public function init(context:Context):Void {
-		context.log("loaded");
+		context.log("Loadout initialized.");
 	}
 }

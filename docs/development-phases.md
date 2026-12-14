@@ -6,13 +6,20 @@ The display name is **Loadout**, the mod ID is `loadout`, and the package is `mo
 
 ## Phase 1 · Set up and verify the mod
 
-**Status** Pending
+**Status** Complete. Startup verified in DRH.
 
 - Scaffold a minimal Haxe mod using the official DRH template. Add `mod.json` and `src/Main.hx` with a startup log. Preserve the existing documentation. If using `--new-mod`, generate the scaffold in a scratch folder and bring its template files into this project.
 - Confirm the target DRH and Mod API versions in the launcher. Use the `extends` mod kind for the native inventory integration, and record the DRH versions tested once the hooks are in place.
 - Run the directory with `--run-mod` and inspect the game log and the launcher's outcome.
 
 **Done when** DRH starts with the mod loaded and the startup message appears in the log.
+
+### Verification on 2026-12-14
+
+- DRH Launcher 0.5.0 on Windows, DRH V20, and Mod API 1.7.0.
+- `--check-mod .` returned `loadout 0.1.0: ok`.
+- `--run-mod .` launched DRH and logged `mod loadout: Loadout initialized.`. DRH reported Loadout 0.1.0 as `ok` in `compiled` mode. A repeat run produced the same startup message and status.
+- The run stopped before town when Steamworks failed to initialize after the mod loaded. Phase 2's inventory checks require an active Steam session that can enter town.
 
 ## Phase 2 · Prove native weapon switching
 
