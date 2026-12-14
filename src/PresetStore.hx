@@ -33,12 +33,15 @@ class PresetStore {
 		return find(presets, accountId, heroId, set);
 	}
 
-	public function save(accountId:String, heroId:String, set:Int, weapons:Array<Null<SavedWeapon>>):Void {
+	public function save(accountId:String, heroId:String, set:Int, weapons:Array<Null<SavedWeapon>>, expected:Null<SavedPreset>):Void {
 		checkKey(accountId, heroId, set);
 		if (weapons.length != SLOT_COUNT) throw "A loadout must have three weapon slots.";
 		var original = read();
 		var updated = decode(original);
 		var existing = find(updated, accountId, heroId, set);
+		if (expected == null ? existing != null : existing == null || existing.name != expected.name || !matches(existing.weapons, expected.weapons)) {
+			throw "This preset changed on disk. Reopen Loadout to see the latest version.";
+		}
 		var name = existing == null ? label(set) : existing.name;
 		put(updated, existing, new SavedPreset(accountId, heroId, set, name, weapons.copy()), original);
 	}
