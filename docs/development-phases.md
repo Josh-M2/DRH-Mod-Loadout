@@ -93,7 +93,7 @@ The display name is **Loadout**, the mod ID is `loadout`, and the package is `mo
 - On DRH V20 with Mod API 1.7.0, Loadout 0.1.2 and all other enabled mods in the isolated startup reported `compiled` and `ok`.
 - An isolated UI fixture in the V20 client verified the preset cards and replacement preview. It covered canceling, dismissing stale controls, confirming after a gear change, switching heroes, renaming with Enter, reopening the panel, and rejecting a save after a newer file update.
 - DRH Launcher 0.6.0 passed `--check-mod` on the extracted `dist/loadout-0.1.2-v20-test.zip`. All eleven files match the source bytes and passed the archive CRC check. SHA-256 is `0436a1752212d2d2632668dca6d147ec8130ca8dd5128d547167eb222665b109`.
-- The signed-in town smoke test below is pending for 0.1.2.
+- The user confirmed the signed-in Town smoke test passed on DRH V20. The launcher's report shows Loadout 0.1.2 and Mod API 1.7.0 as `compiled` and `ok`, with the game in the ready state.
 
 ### Manual V20 smoke test
 
