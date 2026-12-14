@@ -23,13 +23,19 @@ The display name is **Loadout**, the mod ID is `loadout`, and the package is `mo
 
 ## Phase 2 · Prove native weapon switching
 
-**Status** Source path verified. In-game prototype pending.
+**Status** Complete. Native equip and occupied-slot swapping verified in town.
 
 - Follow the town inventory lifecycle through `InventoryTownSubState`. Read the avatar selected in the inventory's weapon picker so the operation targets the hero the player is viewing.
 - Build a temporary in-inventory control that performs one equip from storage through the native weapon picker. Verify the actual hero, item, and slot from refreshed inventory state after the game responds.
 - Test a swap between two occupied slots using the game's existing swap flow. Capture the order of moves, displaced-item behavior, and what happens when a move is rejected or storage is full.
 
 **Done when** both operations complete in an actual DRH session and the expected weapon instances appear in the intended slots. Record the tested DRH version and what it permits.
+
+### Verification on 2026-12-14
+
+- DRH Launcher 0.5.0 accepted the manifest. On DRH V20 with Mod API 1.7.0, the development build loaded in `compiled` mode with status `ok`.
+- The signed-in town session verified seven equips from storage across slots 1–3 and six swaps between occupied slots 1 and 2. In each swap, the first move sent the displaced weapon to storage and the second move equipped it in slot 2. The mod verified both final slots.
+- Full storage, rejected or interrupted moves, and coexistence with Full Inventory remain for the later test phases.
 
 ## Phase 3 · Build and persist A, B, and C
 
